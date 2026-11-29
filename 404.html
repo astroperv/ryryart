@@ -7,8 +7,10 @@
 <style>body{background:#0a0a0a;margin:0}</style>
 <script>
 var path=window.location.pathname.replace(/^\//, '').replace(/\/$/, '');
+if(/^(rys?)?movie-?list|^rysmovielist/i.test(path)){window.location.replace('/Rysmovielist/'+window.location.search+window.location.hash);}else{
 var valid=['gallery','shop','merch','about','videos','connect'];
 if(path && valid.indexOf(path)!==-1){window.location.replace('/?p='+path);}else{window.location.replace('/');}
+}
 </script>
 </head>
 <body></body>
