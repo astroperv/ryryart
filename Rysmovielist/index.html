@@ -160,7 +160,7 @@ h1 em{font-style:normal;color:var(--red)}
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TABS=[['again','Watch again'],['movies','Queue'],['shows','Shows'],['seen','Seen'],['bangers','Bangers']];
+const TABS=[['again','Watch again'],['movies','Movie queue'],['shows','Show queue'],['seen','Seen'],['bangers','Bangers']];
 const SORTS=[['pop','Audience score'],['tm','Critics score'],['new','Newest first'],['old','Oldest first'],['az','Title A–Z'],['za','Title Z–A'],['mine','My rating'],['cult','Cult factor (audience ≫ critics)'],['crit','Critics’ darlings (critics ≫ audience)']];
 const TOM='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="9" fill="#fa320a"/><path d="M12 5.2c-1.6-2-3.6-2.3-5-1.8 1.2.5 2.2 1.3 2.8 2.4-1.6-.4-3.2 0-4.2.9 1.6 0 3 .5 4 1.3l2.4-1.2 2.4 1.2c1-.8 2.4-1.3 4-1.3-1-.9-2.6-1.3-4.2-.9.6-1.1 1.6-1.9 2.8-2.4-1.4-.5-3.4-.2-5 1.8z" fill="#00912d"/><ellipse cx="8.6" cy="11" rx="2" ry="1.3" fill="#fff" opacity=".35"/></svg>';
 const POP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14l-1.8 11.2a1 1 0 0 1-1 .8H7.8a1 1 0 0 1-1-.8z" fill="#fa320a"/><path d="M9 10.2l.6 11.6M15 10.2l-.6 11.6" stroke="#fff" stroke-width="1.6"/><g fill="#f5d36b"><circle cx="7.5" cy="8.5" r="2.6"/><circle cx="11" cy="6.8" r="2.9"/><circle cx="14.8" cy="7.4" r="2.7"/><circle cx="17" cy="9.2" r="2.1"/><circle cx="12.6" cy="9.4" r="2.2"/></g></svg>';
@@ -191,7 +191,7 @@ function sorter(a,b){
 }
 function current(){
  const q=norm(S.q);
- let l=q?ITEMS.filter(i=>norm(i.title).includes(q)):S.tab==='seen'?ITEMS.filter(i=>rs(i.id)):S.tab==='bangers'?ITEMS.filter(i=>rs(i.id)===5):S.tab==='movies'?ITEMS.filter(i=>i.section==='movies'&&!rs(i.id)):ITEMS.filter(i=>i.section===S.tab);
+ let l=q?ITEMS.filter(i=>norm(i.title).includes(q)):S.tab==='seen'?ITEMS.filter(i=>rs(i.id)):S.tab==='bangers'?ITEMS.filter(i=>rs(i.id)===5):(S.tab==='movies'||S.tab==='shows')?ITEMS.filter(i=>i.section===S.tab&&!rs(i.id)):ITEMS.filter(i=>i.section===S.tab);
  if(S.hide&&S.tab!=='seen'&&S.tab!=='bangers'&&!q)l=l.filter(i=>!rs(i.id));
  return l.sort(sorter);
 }
@@ -210,7 +210,7 @@ function card(it){return`<article class="card"><button class="thumb" data-zoom="
  ${it.syn?`<p class="syn">${esc(it.syn)}</p>`:''}<div class="foot">${stars(it)}${link(it)}</div></div></article>`}
 function render(){
  const seen=ITEMS.filter(i=>rs(i.id)).length;
- $('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${!S.q&&S.tab===k}">${l}<b>${k==='seen'?seen:k==='bangers'?ITEMS.filter(i=>rs(i.id)===5).length:k==='movies'?ITEMS.filter(i=>i.section===k&&!rs(i.id)).length:ITEMS.filter(i=>i.section===k).length}</b></button>`).join('');
+ $('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${!S.q&&S.tab===k}">${l}<b>${k==='seen'?seen:k==='bangers'?ITEMS.filter(i=>rs(i.id)===5).length:(k==='movies'||k==='shows')?ITEMS.filter(i=>i.section===k&&!rs(i.id)).length:ITEMS.filter(i=>i.section===k).length}</b></button>`).join('');
  $('#pg').style.width=(ITEMS.length?seen/ITEMS.length*100:0)+'%';
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===S.view));
  $('#sorts').innerHTML=SORTS.map(([k,l])=>`<button class="opt" role="menuitemradio" data-sort="${k}" aria-checked="${S.sort===k}">${l}</button>`).join('');
@@ -219,7 +219,7 @@ function render(){
  const m=$('#main');m.className=S.view;
  const lbl=SORTS.find(s=>s[0]===S.sort)[1];
  $('#info').textContent=S.q?`${CUR.length} result${CUR.length===1?'':'s'} across all tabs`:`${CUR.length} title${CUR.length===1?'':'s'} · ${lbl}${S.hide&&S.tab!=='seen'&&S.tab!=='bangers'?' · hiding seen':''}`;
- if(!CUR.length&&S.tab==='movies'&&!S.q){m.innerHTML='<div class="empty"><b>Queue cleared</b>Every movie here has been rated.</div>';return}
+ if(!CUR.length&&(S.tab==='movies'||S.tab==='shows')&&!S.q){m.innerHTML='<div class="empty"><b>Queue cleared</b>Everything here has been rated.</div>';return}
  if(!CUR.length&&S.tab==='bangers'&&!S.q){m.innerHTML=`<div class="empty"><b>No bangers yet</b>${owner?'Give a title 5 stars and it lands here.':'Ryan’s 5-star picks show up here.'}</div>`;return}
  if(!CUR.length){m.innerHTML=S.tab==='seen'&&!S.q?`<div class="empty"><b>Nothing seen yet</b>${owner?'Rate a title with stars and it lands here.':'Titles show up here once Ryan rates them.'}</div>`:`<div class="empty"><b>No matches</b>${S.q?'Nothing matches “'+esc(S.q)+'”.':'Everything here is hidden by the filter.'}</div>`;return}
  m.innerHTML=CUR.map(S.view==='wall'?tile:card).join('');
