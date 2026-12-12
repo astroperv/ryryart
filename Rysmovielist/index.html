@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ry's Movies: 220 Films &amp; Shows</title>
 <meta property="og:title" content="Ry's Movies: 220 Films &amp; Shows">
-<meta property="og:image" content="https://ryryart.com/Rysmovielist/image.png?v=neon2">
+<meta property="og:image" content="https://ryryart.com/Rysmovielist/image.png?v=neon3">
 <meta property="og:url" content="https://ryryart.com/Rysmovielist/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ryryart.com/Rysmovielist/image.png?v=neon2">
+<meta name="twitter:image" content="https://ryryart.com/Rysmovielist/image.png?v=neon3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2309090b%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2218%22 text-anchor=%22middle%22 fill=%22%23ff4fb4%22 font-family=%22serif%22 font-weight=%22700%22%3EQ%3C/text%3E%3C/svg%3E">
 <meta name="description" content="220 movies and shows on my watchlist, with Rotten Tomatoes scores and my star ratings. Browse the poster wall, search, and sort.">
 <meta property="og:description" content="220 movies and shows on my watchlist, with Rotten Tomatoes scores and my star ratings.">
@@ -155,15 +155,30 @@ h1 em{color:#ffd2ec;text-shadow:0 0 2px #fff,0 0 8px var(--red),0 0 20px rgba(25
 .tab[aria-selected=true] b{color:var(--red);text-shadow:0 0 6px rgba(255,79,180,.7)}
 .tab[aria-selected=true]::after{background:linear-gradient(90deg,var(--red),var(--ice));box-shadow:0 0 10px rgba(255,79,180,.6),0 0 14px rgba(127,230,255,.4)}
 .tab:hover{color:#8fe8ff}
+
+/* one-row header */
+.hrow{display:flex;align-items:stretch}
+.hrow .tabs{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;padding:0 4px 0 max(2vw,8px);overflow:visible}
+.hrow .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;white-space:normal;font-size:10px;line-height:1.15;letter-spacing:.03em;padding:8px 1px 10px;word-break:normal;hyphens:none}
+.hrow .tab b{display:block;margin:4px 0 0;font-size:10px}
+.hrow .tools{display:grid;grid-template-columns:repeat(2,34px);grid-auto-rows:34px;gap:3px;align-content:center;padding:6px max(2vw,8px) 6px 6px;border-left:1px solid var(--line)}
+.hrow .vt{display:contents}
+.hrow .ib,.hrow .vt .ib{width:34px;height:34px;border-radius:9px}
+.hrow .vt .ib{background:#ffffff0d}
+.hrow .vt .ib[aria-pressed=true]{background:#ffffff26;color:#5fdcff}
+.hrow .ib svg.i{width:18px;height:18px}
+.bar .r1{display:none;height:auto;padding:6px max(3vw,14px) 8px}
+.bar .r1 h1{display:none}
+.bar.searching .r1{display:flex}
+.bar.searching .sr{display:flex}
+@media (min-width:720px){.hrow .tab{font-size:12.5px;letter-spacing:.07em;white-space:nowrap}.hrow .tab b{font-size:11px}}
 </style>
 </head>
 <body>
 <section class="hero" id="hero" aria-label="Ry's Movies"><video muted playsinline loop preload="auto"></video><video muted playsinline loop preload="auto"></video><video muted playsinline loop preload="auto"></video><div class="ht"><div><p class="hn">Ry's <em>Movies</em></p><span class="hs" id="hsub">Cult, horror &amp; head trips</span></div></div></section>
 <header class="bar" id="bar">
+ <div class="hrow">
  <nav class="tabs" role="tablist" id="tabs"></nav>
- <div class="r1">
-  <h1>Ry's <em>Movies</em></h1>
-  <div class="sr"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search all titles" aria-label="Search all titles" autocomplete="off"><button class="ib" id="qx" aria-label="Close search"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="tools">
    <button class="ib" id="qs" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
    <button class="ib" id="ms" aria-label="Sort and filter" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
@@ -172,6 +187,10 @@ h1 em{color:#ffd2ec;text-shadow:0 0 2px #fff,0 0 8px var(--red),0 0 20px rgba(25
     <button class="ib" data-view="list" aria-label="Detail list"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="5" height="7" rx="1"/><rect x="4" y="14" width="5" height="7" rx="1"/><path d="M12 6h8M12 9h5M12 16h8M12 19h5"/></svg></button>
    </div>
   </div>
+ </div>
+ <div class="r1">
+  <h1>Ry's <em>Movies</em></h1>
+  <div class="sr"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search all titles" aria-label="Search all titles" autocomplete="off"><button class="ib" id="qx" aria-label="Close search"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  </div>
  </header>
 <div class="menu" id="menu" role="dialog" aria-label="Sort and filter">
@@ -270,7 +289,7 @@ function detail(i){
 function closeDetail(){$('#dt').classList.remove('on');$('#scrim').classList.remove('on');document.body.style.overflow='';const t=dId&&document.querySelector(`[data-open="${dId}"]`);di=-1;dId=null;t?.focus({preventScroll:true})}
 function zoom(id){const it=BY[id];if(!it||!it.lg)return;$('#lbi').src=lg(it);$('#lbc').textContent=it.title;$('#lb').classList.add('on');document.body.style.overflow='hidden'}
 function closeZoom(){$('#lb').classList.remove('on');if(!$('#dt').classList.contains('on'))document.body.style.overflow=''}
-function menu(on){$('#menu').classList.toggle('on',on);$('#ms').setAttribute('aria-pressed',on)}
+function menu(on){if(on)$('#menu').style.top=Math.max(8,$('#bar').getBoundingClientRect().bottom+6)+'px';$('#menu').classList.toggle('on',on);$('#ms').setAttribute('aria-pressed',on)}
 async function rate(id,v){
  if(!ref||!owner)return;
  const prev=R[id],next=rs(id)===v?null:{s:v,at:Date.now()};
