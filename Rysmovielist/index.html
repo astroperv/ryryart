@@ -204,6 +204,16 @@ h1 em{color:#ffd2ec;text-shadow:0 0 2px #fff,0 0 8px var(--red),0 0 20px rgba(25
 .opt[aria-checked=true]{color:#5fdcff}
 .opt[aria-checked=true]::after{color:#5fdcff;text-shadow:0 0 8px rgba(46,201,255,.8)}
 .btnr:hover{color:#8fe8ff;border-color:#5fdcff;text-shadow:0 0 10px rgba(46,201,255,.9);box-shadow:0 0 16px rgba(46,201,255,.5),inset 0 0 12px rgba(46,201,255,.2)}
+
+/* more button + panel */
+.hrow{align-items:stretch}
+.more{flex:none;align-self:center;width:36px;height:36px;margin:0 max(2vw,8px) 0 2px;border-radius:11px;border:1px solid #ffffff1f;background:rgba(12,10,18,.55);color:#f3eee6;display:grid;place-items:center}
+.more svg{width:20px;height:20px}
+.more[aria-expanded=true]{color:#5fdcff;border-color:#2ec9ff88;box-shadow:0 0 12px rgba(46,201,255,.45)}
+.hrow .tabs{padding-right:2px}
+.fab{display:none;padding:6px;border-radius:15px;background:rgba(12,10,18,.82);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid #ffffff1f;box-shadow:0 18px 40px #000b}
+.fab.open{display:flex}
+.fab .ib,.fab .vt .ib{box-shadow:none}
 </style>
 </head>
 <body>
@@ -219,6 +229,7 @@ h1 em{color:#ffd2ec;text-shadow:0 0 2px #fff,0 0 8px var(--red),0 0 20px rgba(25
 <header class="bar" id="bar">
  <div class="hrow">
  <nav class="tabs" role="tablist" id="tabs"></nav>
+ <button class="more" id="more" aria-label="Search, sort and view" aria-expanded="false" aria-controls="fab"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button>
  </div>
  <div class="r1">
   <h1>Ry's <em>Movies</em></h1>
@@ -389,5 +400,12 @@ const bar=document.getElementById('bar');new IntersectionObserver(([e])=>bar.cla
 <script>(()=>{const fab=document.getElementById('fab'),hero=document.getElementById('hero'),bar=document.getElementById('bar');
 function place(){fab.style.top=(bar.getBoundingClientRect().bottom+8)+'px'}
 addEventListener('scroll',place,{passive:true});addEventListener('resize',place);place();setInterval(place,800)})();</script>
+<script>(()=>{const fab=document.getElementById('fab'),more=document.getElementById('more'),menuEl=document.getElementById('menu');
+const set=o=>{fab.classList.toggle('open',o);more.setAttribute('aria-expanded',o)};
+more.addEventListener('click',e=>{e.stopPropagation();set(!fab.classList.contains('open'));if(!fab.classList.contains('open')&&menuEl.classList.contains('on'))document.getElementById('ms').click()});
+document.addEventListener('click',e=>{if(!fab.classList.contains('open'))return;const t=e.target;
+ if(t.closest('[data-view]')||t.closest('#qs')||t.closest('#menu [data-sort]')||t.closest('#pick')){setTimeout(()=>set(false),0);return}
+ if(t.closest('#fab')||t.closest('#menu'))return;set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});})();</script>
 </body>
 </html>
