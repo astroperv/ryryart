@@ -172,14 +172,20 @@ h1 em{color:#ffd2ec;text-shadow:0 0 2px #fff,0 0 8px var(--red),0 0 20px rgba(25
 .bar.searching .r1{display:flex}
 .bar.searching .sr{display:flex}
 @media (min-width:720px){.hrow .tab{font-size:12.5px;letter-spacing:.07em;white-space:nowrap}.hrow .tab b{font-size:11px}}
+
+/* floating stacked buttons */
+.fab{position:fixed;right:max(2vw,10px);top:12px;z-index:30;display:flex;flex-direction:column;gap:7px}
+.fab .vt{display:contents}
+.fab .ib,.fab .vt .ib{width:40px;height:40px;border-radius:12px;background:rgba(12,10,18,.55);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid #ffffff1f;color:#f3eee6;box-shadow:0 6px 18px #0007}
+.fab .ib:hover{background:rgba(30,26,40,.7)}
+.fab .ib[aria-pressed=true],.fab .vt .ib[aria-pressed=true]{color:#5fdcff;border-color:#2ec9ff88;box-shadow:0 0 12px rgba(46,201,255,.45),0 6px 18px #0007}
+.fab svg.i{width:19px;height:19px}
+.hrow .tabs{padding:0 max(2vw,8px)}
 </style>
 </head>
 <body>
 <section class="hero" id="hero" aria-label="Ry's Movies"><video muted playsinline loop preload="auto"></video><video muted playsinline loop preload="auto"></video><video muted playsinline loop preload="auto"></video><div class="ht"><div><p class="hn">Ry's <em>Movies</em></p><span class="hs" id="hsub">Cult, horror &amp; head trips</span></div></div></section>
-<header class="bar" id="bar">
- <div class="hrow">
- <nav class="tabs" role="tablist" id="tabs"></nav>
-  <div class="tools">
+  <div class="tools fab" id="fab">
    <button class="ib" id="qs" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
    <button class="ib" id="ms" aria-label="Sort and filter" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
    <div class="vt" role="group" aria-label="View">
@@ -187,6 +193,9 @@ h1 em{color:#ffd2ec;text-shadow:0 0 2px #fff,0 0 8px var(--red),0 0 20px rgba(25
     <button class="ib" data-view="list" aria-label="Detail list"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="5" height="7" rx="1"/><rect x="4" y="14" width="5" height="7" rx="1"/><path d="M12 6h8M12 9h5M12 16h8M12 19h5"/></svg></button>
    </div>
   </div>
+<header class="bar" id="bar">
+ <div class="hrow">
+ <nav class="tabs" role="tablist" id="tabs"></nav>
  </div>
  <div class="r1">
   <h1>Ry's <em>Movies</em></h1>
@@ -289,7 +298,7 @@ function detail(i){
 function closeDetail(){$('#dt').classList.remove('on');$('#scrim').classList.remove('on');document.body.style.overflow='';const t=dId&&document.querySelector(`[data-open="${dId}"]`);di=-1;dId=null;t?.focus({preventScroll:true})}
 function zoom(id){const it=BY[id];if(!it||!it.lg)return;$('#lbi').src=lg(it);$('#lbc').textContent=it.title;$('#lb').classList.add('on');document.body.style.overflow='hidden'}
 function closeZoom(){$('#lb').classList.remove('on');if(!$('#dt').classList.contains('on'))document.body.style.overflow=''}
-function menu(on){if(on)$('#menu').style.top=Math.max(8,$('#bar').getBoundingClientRect().bottom+6)+'px';$('#menu').classList.toggle('on',on);$('#ms').setAttribute('aria-pressed',on)}
+function menu(on){if(on){const r=$('#ms').getBoundingClientRect(),fr=$('#fab').getBoundingClientRect();$('#menu').style.top=Math.max(8,r.top)+'px';$('#menu').style.right=(innerWidth-fr.left+8)+'px'}$('#menu').classList.toggle('on',on);$('#ms').setAttribute('aria-pressed',on)}
 async function rate(id,v){
  if(!ref||!owner)return;
  const prev=R[id],next=rs(id)===v?null:{s:v,at:Date.now()};
@@ -354,5 +363,8 @@ let k=0;const show=n=>{vs.forEach((v,i)=>{const on=i===n;v.classList.toggle('on'
 show(0);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!document.hidden){k=(k+1)%vs.length;show(k)}},4200);
 const bar=document.getElementById('bar');new IntersectionObserver(([e])=>bar.classList.toggle('stuck',!e.isIntersecting),{rootMargin:'-60px 0px 0px 0px'}).observe(document.getElementById('hero'));}
 </script>
+<script>(()=>{const fab=document.getElementById('fab'),hero=document.getElementById('hero'),bar=document.getElementById('bar');
+function place(){const h=hero.getBoundingClientRect(),b=bar.getBoundingClientRect();const stuck=b.top<=0.5;let t=h.top+12;if(stuck)t=Math.max(t,b.bottom+10);else if(t<-fab.offsetHeight)t=-fab.offsetHeight-20;fab.style.top=t+'px'}
+addEventListener('scroll',place,{passive:true});addEventListener('resize',place);place();setInterval(place,800)})();</script>
 </body>
 </html>
