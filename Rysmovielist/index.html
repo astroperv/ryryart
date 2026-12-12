@@ -256,7 +256,7 @@ h1 em{color:#ffd2ec;text-shadow:0 0 2px #fff,0 0 8px var(--red),0 0 20px rgba(25
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TABS=[['movies','Next movies'],['shows','Next shows'],['bangers','Bangers'],['shrooms','Eye candy'],['again','Watch again'],['seen','Seen']];
+const TABS=[['movies','Next movies'],['shows','Next shows'],['bangers','Total bangers'],['shrooms','Eye candy'],['again','Watch again'],['seen',"Ry's seen"]];
 const SORTS=[['mine',"Ry's rating"],['pop','Audience score'],['tm','Critics score'],['new','Newest first'],['cult','Cult factor (audience ≫ critics)']];
 const TOM='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="9" fill="#fa320a"/><path d="M12 5.2c-1.6-2-3.6-2.3-5-1.8 1.2.5 2.2 1.3 2.8 2.4-1.6-.4-3.2 0-4.2.9 1.6 0 3 .5 4 1.3l2.4-1.2 2.4 1.2c1-.8 2.4-1.3 4-1.3-1-.9-2.6-1.3-4.2-.9.6-1.1 1.6-1.9 2.8-2.4-1.4-.5-3.4-.2-5 1.8z" fill="#00912d"/><ellipse cx="8.6" cy="11" rx="2" ry="1.3" fill="#fff" opacity=".35"/></svg>';
 const POP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14l-1.8 11.2a1 1 0 0 1-1 .8H7.8a1 1 0 0 1-1-.8z" fill="#fa320a"/><path d="M9 10.2l.6 11.6M15 10.2l-.6 11.6" stroke="#fff" stroke-width="1.6"/><g fill="#f5d36b"><circle cx="7.5" cy="8.5" r="2.6"/><circle cx="11" cy="6.8" r="2.9"/><circle cx="14.8" cy="7.4" r="2.7"/><circle cx="17" cy="9.2" r="2.1"/><circle cx="12.6" cy="9.4" r="2.2"/></g></svg>';
@@ -268,7 +268,7 @@ let ITEMS=[],BY={},R={},owner=false,ref=null,CUR=[],di=-1,dId=null,noDb=false;
 const save=()=>{try{localStorage.setItem('rqp',JSON.stringify({tab:S.tab,sort:S.sort,view:S.view,hide:S.hide}))}catch(e){}};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,'and').replace(/[^a-z0-9]+/g,'');
 const key=t=>t.toLowerCase().replace(/^(the|a|an) /,'');
-const rs=id=>(R[id]&&R[id].s)||0;
+const rs=id=>(BY[id]&&BY[id].banger)?5:((R[id]&&R[id].s)||0);
 const sm=it=>it.sm,lg=it=>it.lg;
 function sorter(a,b){
  const nl=(x,y,d)=>(x==null)-(y==null)||(x==null?0:d*(x-y));
