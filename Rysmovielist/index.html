@@ -181,6 +181,13 @@ h1 em{color:#ffd2ec;text-shadow:0 0 2px #fff,0 0 8px var(--red),0 0 20px rgba(25
 .fab .ib[aria-pressed=true],.fab .vt .ib[aria-pressed=true]{color:#5fdcff;border-color:#2ec9ff88;box-shadow:0 0 12px rgba(46,201,255,.45),0 6px 18px #0007}
 .fab svg.i{width:19px;height:19px}
 .hrow .tabs{padding:0 max(2vw,8px)}
+
+/* neon badges + buttons row under tabs */
+:root{--gold:#ff4fb4}
+.tile .bd{color:#ff8fd0;background:rgba(12,10,18,.72);border:1px solid #ff4fb466;text-shadow:0 0 6px rgba(255,79,180,.9);box-shadow:0 0 10px rgba(255,79,180,.35)}
+.tile .tt{color:#5fdcff;text-shadow:0 0 6px rgba(46,201,255,.8)}
+.stars .on{color:#ff4fb4;text-shadow:0 0 8px rgba(255,79,180,.8),0 0 16px rgba(255,79,180,.4)}
+.fab{flex-direction:row}
 </style>
 </head>
 <body>
@@ -298,7 +305,7 @@ function detail(i){
 function closeDetail(){$('#dt').classList.remove('on');$('#scrim').classList.remove('on');document.body.style.overflow='';const t=dId&&document.querySelector(`[data-open="${dId}"]`);di=-1;dId=null;t?.focus({preventScroll:true})}
 function zoom(id){const it=BY[id];if(!it||!it.lg)return;$('#lbi').src=lg(it);$('#lbc').textContent=it.title;$('#lb').classList.add('on');document.body.style.overflow='hidden'}
 function closeZoom(){$('#lb').classList.remove('on');if(!$('#dt').classList.contains('on'))document.body.style.overflow=''}
-function menu(on){if(on){const r=$('#ms').getBoundingClientRect(),fr=$('#fab').getBoundingClientRect();$('#menu').style.top=Math.max(8,r.top)+'px';$('#menu').style.right=(innerWidth-fr.left+8)+'px'}$('#menu').classList.toggle('on',on);$('#ms').setAttribute('aria-pressed',on)}
+function menu(on){if(on){const fr=$('#fab').getBoundingClientRect();$('#menu').style.top=(fr.bottom+6)+'px';$('#menu').style.right=(innerWidth-fr.right)+'px'}$('#menu').classList.toggle('on',on);$('#ms').setAttribute('aria-pressed',on)}
 async function rate(id,v){
  if(!ref||!owner)return;
  const prev=R[id],next=rs(id)===v?null:{s:v,at:Date.now()};
@@ -364,7 +371,7 @@ show(0);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval((
 const bar=document.getElementById('bar');new IntersectionObserver(([e])=>bar.classList.toggle('stuck',!e.isIntersecting),{rootMargin:'-60px 0px 0px 0px'}).observe(document.getElementById('hero'));}
 </script>
 <script>(()=>{const fab=document.getElementById('fab'),hero=document.getElementById('hero'),bar=document.getElementById('bar');
-function place(){const h=hero.getBoundingClientRect(),b=bar.getBoundingClientRect();const stuck=b.top<=0.5;let t=h.top+12;if(stuck)t=Math.max(t,b.bottom+10);else if(t<-fab.offsetHeight)t=-fab.offsetHeight-20;fab.style.top=t+'px'}
+function place(){fab.style.top=(bar.getBoundingClientRect().bottom+8)+'px'}
 addEventListener('scroll',place,{passive:true});addEventListener('resize',place);place();setInterval(place,800)})();</script>
 </body>
 </html>
