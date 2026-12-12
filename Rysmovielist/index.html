@@ -355,7 +355,7 @@ document.addEventListener('click',e=>{
  if(d.open){menu(false);detail(CUR.findIndex(x=>x.id===d.open));return}
  if('close' in d){closeDetail();return}
  if(d.step){detail(Math.max(0,Math.min(CUR.length-1,di+ +d.step)));return}
- if(d.tab){S.tab=d.tab;S.q='';$('#q').value='';$('#bar').classList.remove('searching');save();render();scrollTo({top:0});return}
+ if(d.tab){const _h=$('#hero'),_stuck=_h&&_h.getBoundingClientRect().bottom<=0;S.tab=d.tab;S.q='';$('#q').value='';$('#bar').classList.remove('searching');save();render();scrollTo({top:_stuck?(_h.offsetTop+_h.offsetHeight):0});return}
  if(d.view){S.view=d.view;save();render();return}
  if(d.sort){S.sort=S.sort===d.sort?'az':d.sort;save();menu(false);render();return}
  if(t.id==='ms'){menu(!$('#menu').classList.contains('on'));return}
